@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinWise - Personal Finance Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h1>📈 FinWise</h1>
+            <p>Plan • Save • Grow</p>
+        </div>
+
+        <div class="profile">
+            <div class="avatar">FW</div>
+            <h3>Welcome Back</h3>
+            <p>Personal Finance Tracker</p>
+        </div>
+
+        <nav>
+
+            <button class="nav-btn active"
+                    data-page="dashboard">
+                🏠 Dashboard
+            </button>
+
+            <button class="nav-btn"
+                    data-page="transactions">
+                💳 Transactions
+            </button>
+
+            <button class="nav-btn"
+                    data-page="goals">
+                🎯 Savings Goals
+            </button>
+
+            <button class="nav-btn"
+                    data-page="habits">
+                🔥 Habits
+            </button>
+
+            <button class="nav-btn"
+                    data-page="wealth">
+                📊 Wealth
+            </button>
+
+            <button class="nav-btn"
+                    data-page="reports">
+                📈 Reports
+            </button>
+
+            <button class="nav-btn"
+                    data-page="admin">
+                ⚙ Admin
+            </button>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            Your Financial Future Starts Today 🚀
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search..."
+            >
+
+            <div class="top-actions">
+
+                <span id="connectionStatus">
+                    🔄 Connecting...
+                </span>
+
+                <button id="themeBtn">
+                    🌙 Dark Mode
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- DASHBOARD -->
+        <section
+            id="dashboard"
+            class="page active"
+        >
+
+            <div class="hero">
+
+                <div>
+
+                    <h1>
+                        Smart Money Choices
+                    </h1>
+
+                    <h2>
+                        For A Better Tomorrow
+                    </h2>
+
+                    <p>
+                        Track spending, build savings,
+                        and grow your financial future.
+                    </p>
+
+                </div>
+
+                <div class="hero-icon">
+                    💰📈
+                </div>
+
+            </div>
+
+            <div class="welcome-card">
+
+                <h2 id="welcomeMessage">
+                    Welcome Back!
+                </h2>
+
+                <p>
+                    Keep managing your finances wisely.
+                </p>
+
+            </div>
+
+            <!-- STATS -->
+
+            <div class="stats">
+
+                <div class="card blue">
+                    <h3>Balance</h3>
+                    <h2 id="balance">₹0</h2>
+                </div>
+
+                <div class="card green">
+                    <h3>Total Income</h3>
+                    <h2 id="income">₹0</h2>
+                </div>
+
+                <div class="card red">
+                    <h3>Total Expenses</h3>
+                    <h2 id="expenses">₹0</h2>
+                </div>
+
+                <div class="card purple">
+                    <h3>Savings</h3>
+                    <h2 id="savings">₹0</h2>
+                </div>
+
+                <div class="card orange">
+                    <h3>Net Worth</h3>
+                    <h2 id="networth">₹0</h2>
+                </div>
+
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="panel">
+
+                    <h3>
+                        Income vs Expenses
+                    </h3>
+
+                    <div class="chart-box">
+                        <canvas id="overviewChart"></canvas>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+
+                    <h3>
+                        Savings Goals
+                    </h3>
+
+                    <div id="dashboardGoals"></div>
+
+                </div>
+
+                <div class="panel">
+
+                    <h3>
+                        Habits
+                    </h3>
+
+                    <div id="dashboardHabits"></div>
+
+                </div>
+
+                <div class="panel">
+
+                    <h3>
+                        Recent Transactions
+                    </h3>
+
+                    <div id="recentTransactions"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TRANSACTIONS -->
+        <section
+            id="transactions"
+            class="page"
+        >
+
+            <h1>Transactions</h1>
+
+            <div class="panel">
+
+                <form
+                    id="transactionForm"
+                >
+
+                    <select
+                        name="type"
+                        required
+                    >
+                        <option value="income">
+                            Income
+                        </option>
+
+                        <option value="expense">
+                            Expense
+                        </option>
+                    </select>
+
+                    <input
+                        type="text"
+                        name="category"
+                        placeholder="Category"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        name="amount"
+                        placeholder="Amount"
+                        required
+                    >
+
+                    <input
+                        type="date"
+                        name="txn_date"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        name="description"
+                        placeholder="Description"
+                    >
+
+                    <button type="submit">
+                        Add Transaction
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Description</th>
+                            <th>Action</th>
+                        </tr>
+
+                        </thead>
+
+                        <tbody id="transactionTable">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- GOALS -->
+        <section
+            id="goals"
+            class="page"
+        >
+
+            <h1>Savings Goals</h1>
+
+            <div class="panel">
+
+                <form id="goalForm">
+
+                    <input
+                        type="text"
+                        name="title"
+                        placeholder="Goal Name"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        name="target_amount"
+                        placeholder="Target Amount"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        name="current_amount"
+                        placeholder="Current Savings"
+                    >
+
+                    <input
+                        type="date"
+                        name="target_date"
+                    >
+
+                    <button type="submit">
+                        Create Goal
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div
+                id="goalList"
+                class="items-grid"
+            ></div>
+
+        </section>
+
+
+        <!-- HABITS -->
+        <section
+            id="habits"
+            class="page"
+        >
+
+            <h1>Financial Habits</h1>
+
+            <div class="panel">
+
+                <form id="habitForm">
+
+                    <input
+                        type="text"
+                        name="title"
+                        placeholder="Habit Name"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        name="daily_amount"
+                        placeholder="Daily Saving"
+                    >
+
+                    <button type="submit">
+                        Add Habit
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div
+                id="habitList"
+                class="items-grid"
+            ></div>
+
+        </section>
+
+
+        <!-- WEALTH -->
+        <section
+            id="wealth"
+            class="page"
+        >
+
+            <h1>Wealth Growth</h1>
+
+            <div class="panel">
+
+                <h2>
+                    Current Net Worth
+                </h2>
+
+                <h1 id="wealthValue">
+                    ₹0
+                </h1>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="chart-box">
+                    <canvas id="wealthChart"></canvas>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REPORTS -->
+        <section
+            id="reports"
+            class="page"
+        >
+
+            <h1>
+                Reports & Analytics
+            </h1>
+
+            <div class="panel">
+
+                <div class="chart-box">
+
+                    <canvas id="reportChart">
+                    </canvas>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADMIN -->
+
+        <section
+            id="admin"
+            class="page"
+        >
+
+            <h1>
+                Admin Panel
+            </h1>
+
+            <div class="panel">
+
+                <h3>
+                    System Statistics
+                </h3>
+
+                <div id="adminStats">
+                    Loading...
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
